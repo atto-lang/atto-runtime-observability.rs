@@ -1,0 +1,8 @@
+[package]
+name = "observability-core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+observability-abi = { path = "../observability-abi" }

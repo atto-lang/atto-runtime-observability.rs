@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/observability-core",
+    "crates/observability-abi",
+    "crates/observability-ebpf",
+    "crates/observability-perf",
+    "crates/observability-usdt",
+    "crates/observability-symbolizer",
+    "crates/observability-collector",
+    "crates/observability-otlp",
+    "crates/observability-sampling",
+    "crates/observability-policy",
+    "crates/observability-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
