@@ -22,6 +22,7 @@ jobs:
       - run: node formal/lifecycle-queue-model.mjs
       - run: node formal/publication-sc-model.mjs
       - run: node formal/publication-three-producer-model.mjs
+      - run: node formal/publication-mutation-model.mjs
       - run: rustc --version && cargo --version
       - run: cargo test --workspace --offline --locked
       - run: cargo check --workspace --offline --locked --all-targets
