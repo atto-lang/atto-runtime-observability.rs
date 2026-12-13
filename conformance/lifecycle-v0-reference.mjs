@@ -24,3 +24,6 @@ function model(){
 }
 const result=model();
 console.log(JSON.stringify(result));
+if (result.roundTrips !== 147 || result.rejected !== 2150 || result.checks !== 2605) throw Error('reference case inventory changed');
+const {readFileSync} = await import('node:fs');
+if (readFileSync(new URL('./lifecycle-v0-golden.hex', import.meta.url), 'utf8').trim() !== Buffer.from(result.golden).toString('hex')) throw Error('golden vector mismatch');
