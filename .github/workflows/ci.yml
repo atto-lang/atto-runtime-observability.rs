@@ -24,3 +24,25 @@ jobs:
       - run: cargo test --workspace --offline --locked
       - run: cargo check --workspace --offline --locked --all-targets
       - run: cargo test --workspace --offline --locked --release
+  c-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+        opt: [O0, O2]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact checkout and execute host fixture
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          CC: ${{ matrix.cc }}
+          OPT: ${{ matrix.opt }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          "$CC" -std=c11 -Wall -Wextra -Werror -fsanitize=undefined -"$OPT" conformance/lifecycle-v0-reference.c -o /tmp/lifecycle-reference
+          /tmp/lifecycle-reference < conformance/lifecycle-v0-golden.hex
