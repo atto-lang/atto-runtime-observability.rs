@@ -1,0 +1,11 @@
+backend	role	outcome
+llvm	runtime_adapter	NOT_EXECUTED
+forge	runtime_adapter	NOT_EXECUTED
+cranelift	runtime_adapter	NOT_EXECUTED
+java	runtime_adapter	NOT_EXECUTED
+net	runtime_adapter	NOT_EXECUTED
+rs	runtime_adapter	NOT_EXECUTED
+wasm	runtime_adapter	NOT_EXECUTED
+js	runtime_adapter	NOT_EXECUTED
+hdl	hardware_or_simulation_adapter	NOT_EXECUTED
+realtime	bounded_runtime_adapter	NOT_EXECUTED
