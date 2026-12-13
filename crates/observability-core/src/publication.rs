@@ -100,3 +100,46 @@ mod tests {
         assert_eq!(out, [[0xa5u8; RECORD_LEN]; 1]);
     }
 }
+
+#[cfg(test)]
+mod capacity_tests {
+    extern crate std;
+    use super::*;
+    use observability_abi::lifecycle_v0::LifecycleKind;
+    fn event(sequence: u64) -> LifecycleRecord {
+        LifecycleRecord { kind: LifecycleKind::ActorSpawn, stream: 1, sequence,
+            tick: u64::MAX-sequence, clock_domain: 1, actor: sequence, generation: 1,
+            supervisor: 0, supervisor_generation: 0, task: 0,
+            probe_high: u64::MAX, probe_low: sequence, cause_sequence: 0 }
+    }
+    fn exercise<const N: usize>() {
+        let mut q = Publication::<N>::new();
+        let results = std::thread::scope(|s| {
+            let a = s.spawn(|| q.try_publish(&event(1)));
+            let b = s.spawn(|| q.try_publish(&event(2)));
+            let c = s.spawn(|| q.try_publish(&event(3)));
+            [a.join().unwrap(), b.join().unwrap(), c.join().unwrap()]
+        });
+        let count = results.iter().filter(|r| r.is_ok()).count();
+        assert!(count <= N);
+        if N > 0 { assert!(count > 0); }
+        for result in results.iter().filter(|r| r.is_err()) {
+            assert!(matches!(result, Err(PublishError::Full | PublishError::Contended)));
+        }
+        let mut out = [[0xa5u8; RECORD_LEN]; 4];
+        if count > 0 {
+            assert_eq!(q.snapshot(&mut out[..count-1]), Err(SnapshotError::OutputTooSmall));
+            assert_eq!(out, [[0xa5u8; RECORD_LEN]; 4]);
+        }
+        assert_eq!(q.snapshot(&mut out), Ok(count));
+        for (i, result) in results.iter().enumerate() {
+            let expected = event(i as u64 + 1);
+            assert_eq!(out[..count].iter().filter(|b| LifecycleRecord::decode(*b) == Ok(expected)).count(), result.is_ok() as usize);
+        }
+        assert!(out[count..].iter().all(|b| *b == [0xa5u8; RECORD_LEN]));
+    }
+    #[test]
+    fn three_producers_capacity_and_output_atomicity() {
+        for _ in 0..16 { exercise::<0>(); exercise::<1>(); exercise::<2>(); exercise::<3>(); }
+    }
+}
