@@ -141,3 +141,6 @@ mod model_tests {
 }
 
 pub mod lifecycle_queue;
+
+#[cfg(all(target_has_atomic = "ptr", target_has_atomic = "8", target_has_atomic = "64"))]
+pub mod publication;
