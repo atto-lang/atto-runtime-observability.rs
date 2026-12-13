@@ -20,6 +20,7 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
       - run: node conformance/lifecycle-v0-reference.mjs
       - run: node formal/lifecycle-queue-model.mjs
+      - run: node formal/lifecycle-queue-boundary-model.mjs
       - run: node formal/publication-sc-model.mjs
       - run: node formal/publication-three-producer-model.mjs
       - run: node formal/publication-mutation-model.mjs
