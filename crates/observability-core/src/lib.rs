@@ -139,3 +139,5 @@ mod model_tests {
         enumerate::<0>(); enumerate::<1>(); enumerate::<2>(); enumerate::<3>();
     }
 }
+
+pub mod lifecycle_queue;

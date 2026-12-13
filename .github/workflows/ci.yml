@@ -19,6 +19,7 @@ jobs:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
       - run: node conformance/lifecycle-v0-reference.mjs
+      - run: node formal/lifecycle-queue-model.mjs
       - run: rustc --version && cargo --version
       - run: cargo test --workspace --offline --locked
       - run: cargo check --workspace --offline --locked --all-targets
