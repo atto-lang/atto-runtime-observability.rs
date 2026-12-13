@@ -1,0 +1,7 @@
+case	capacity	initial_loss	operations	retained	report
+zero	0	0	record	0	Exact:1
+full	1	0	record,record	1	Exact:1
+clear	1	0	record,record,clear,record	1	Exact:1
+max-exact	0	18446744073709551614	record	0	Exact:18446744073709551615
+max-overflow	0	18446744073709551614	record,record,clear	0	AtLeast:18446744073709551615
+unmeasured	NA	NA	NA	NA	Unknown

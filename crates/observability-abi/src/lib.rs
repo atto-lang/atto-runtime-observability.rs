@@ -20,6 +20,22 @@ pub enum EventKind {
     TaskResume,
 }
 
+/// Candidate loss-report semantics; no stable wire encoding is implied.
+/// Unknown is not zero. AtLeast is a lower bound, never an exact total.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Loss {
+    Unknown,
+    Exact(u64),
+    AtLeast(u64),
+}
+
+impl Loss {
+    /// Exact measured losses only; does not establish capture completeness.
+    pub const fn exact(self) -> Option<u64> {
+        match self { Self::Exact(n) => Some(n), _ => None }
+    }
+}
+
 pub const PRODUCTION_QUALIFIED: bool = false;
 
 #[cfg(test)]
